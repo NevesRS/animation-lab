@@ -2,6 +2,7 @@ import { Box3, Group, Matrix4, Quaternion, Vector3 } from 'three';
 import type { Object3D, PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
+import { createDefaultModel } from './default/defaultModel';
 import { loadObjFiles } from './modelLoader';
 import type { ImportedModel } from './modelLoader';
 
@@ -124,6 +125,11 @@ export class Editor {
     this.showEmptyUi();
   }
 
+  loadDefaultModel(): void {
+    this.installModel(createDefaultModel());
+    this.setStatus('Modelo padrão carregado: AK + mão (mão gerada).', true);
+  }
+
   dispose(): void {
     this.transform.detach();
     this.transform.dispose();
@@ -173,6 +179,7 @@ export class Editor {
 
     const loadButton = document.querySelector<HTMLButtonElement>('#loadObj');
     on(loadButton, 'click', () => this.fileInput.click());
+    on(document.querySelector('#loadDefault'), 'click', () => this.loadDefaultModel());
     on(this.fileInput, 'change', () => void this.handleFiles());
     on(document.querySelector('#clearModels'), 'click', () => this.clearModel());
     on(document.querySelector('#fkMove'), 'click', () => this.transform.setMode('translate'));
@@ -275,7 +282,8 @@ export class Editor {
     this.fileList.innerHTML = '';
     for (const info of imported.files) {
       const item = document.createElement('li');
-      item.textContent = `${info.name} — ${info.objects} objeto(s), ${formatMb(info.size)}`;
+      const sizeText = info.size > 0 ? `, ${formatMb(info.size)}` : '';
+      item.textContent = `${info.name} — ${info.objects} objeto(s)${sizeText}`;
       this.fileList.appendChild(item);
     }
     this.emptyHint.classList.add('hidden');
