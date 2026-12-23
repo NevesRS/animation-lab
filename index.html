@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viewmodel FK Lab</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="workspace">
+        <aside id="leftPanel">
+          <h1>Viewmodel FK Lab</h1>
+          <section class="group">
+            <h2>Modelos</h2>
+            <button id="loadObj" type="button">Carregar OBJs</button>
+            <input id="fileInput" type="file" accept=".obj,text/plain" multiple hidden />
+            <button id="clearModels" type="button">Limpar</button>
+            <p class="hint">Até 4 OBJs · 5 MB por arquivo · 12 MB no total</p>
+            <div id="modelStatus" class="model-status"></div>
+            <ul id="fileList" class="file-list"></ul>
+          </section>
+          <section class="group">
+            <h2>Juntas</h2>
+            <div id="fkTree" class="joint-tree"></div>
+          </section>
+        </aside>
+
+        <main id="viewport">
+          <div id="emptyHint" class="empty-hint">
+            Carregue até 4 arquivos <code>.obj</code> para começar.<br />
+            Clique numa junta na árvore para posicioná-la na timeline.
+          </div>
+        </main>
+
+        <aside id="panel">
+          <section class="group">
+            <h2>Transformação</h2>
+            <div class="row">
+              <button id="fkMove" type="button">Mover</button>
+              <button id="fkRotate" type="button">Girar</button>
+              <button id="fkScale" type="button">Escalar</button>
+              <button
+                id="cameraReset"
+                type="button"
+                title="Arraste para orbitar · botão direito move · scroll aproxima"
+              >
+                Resetar câmera
+              </button>
+            </div>
+            <div id="fkSliders"></div>
+          </section>
+
+          <section class="group">
+            <h2>Clip</h2>
+            <label class="field">
+              <span>Nome do clip</span>
+              <input id="clipName" type="text" value="reload" />
+            </label>
+            <div class="row">
+              <button id="fkDownload" type="button">Baixar JSON</button>
+              <button id="fkImportBtn" type="button">Importar JSON</button>
+              <input id="fkImport" type="file" accept=".json,application/json" hidden />
+              <button id="fkReset" type="button" title="Volta para a pose base">Resetar keyframes</button>
+            </div>
+            <p class="hint">Output: `version`, `clip`, `joints`, `nodes` (pai + pose base) e `keyframes`.</p>
+          </section>
+        </aside>
+      </div>
+
+      <footer id="timeline">
+        <div class="timeline-bar">
+          <button id="fkPlay" type="button">Tocar</button>
+          <span id="fkTimeOut" class="time-out">0.000</span>
+          <button id="fkAdd" type="button">Adicionar etapa</button>
+          <button id="fkDup" type="button">Duplicar</button>
+          <button id="fkDel" type="button" title="Remove a etapa selecionada (Delete)">Remover</button>
+          <label class="check-inline"><input id="fkLoop" type="checkbox" checked /> Loop</label>
+          <label class="speed-inline">
+            Velocidade
+            <input id="fkSpeed" type="range" min="0.05" max="4" step="0.05" value="1" />
+            <output id="fkSpeedOut">1.00x</output>
+          </label>
+          <span class="timeline-hint">
+            Espaço toca/pausa · Delete remove etapa · Ctrl+Z/Ctrl+Shift+Z · Ctrl+clique seleciona várias
+          </span>
+        </div>
+        <div id="fkTrack" class="timeline-track">
+          <div id="fkMarkers" class="timeline-markers"></div>
+          <div id="fkPlayhead" class="timeline-playhead"></div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
