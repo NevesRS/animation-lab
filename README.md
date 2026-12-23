@@ -30,7 +30,9 @@ ships with the game build.
 
 ## Input
 
-- Up to 4 `.obj` files selected in the browser (no server upload)
+- Project models live in `src/models/` (`AK47.obj`, `hands.obj` and their editor
+  definitions) and load automatically when the editor starts
+- Up to 4 additional `.obj` files can be loaded in the browser (no server upload)
 - Multiple named objects inside one OBJ are supported
 - Limits: 5 MB per file, 12 MB total, 150k triangles total
 

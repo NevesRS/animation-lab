@@ -34,7 +34,6 @@ camera.position.set(0, 0, 4.2);
 camera.lookAt(0, 0, 0);
 
 const editor = new Editor(scene, camera, renderer);
-editor.loadDefaultModel();
 
 function resize(): void {
   const width = Math.max(1, viewport.clientWidth);

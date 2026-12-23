@@ -4,7 +4,7 @@ import { LeftArmRig } from './leftArm';
 import { createAkRifle } from './model';
 import type { ImportedJointDef, ImportedModel } from '../modelLoader';
 
-export function createDefaultModel(): ImportedModel {
+export function createAkHandsModel(): ImportedModel {
   const root = new Group();
   root.name = 'root';
 
@@ -50,7 +50,10 @@ export function createDefaultModel(): ImportedModel {
   return {
     root,
     joints,
-    files: [{ name: 'AK + mão (padrão do laboratório)', size: 0, objects: joints.length }],
+    files: [
+      { name: 'AK47.obj', size: 0, objects: 1 },
+      { name: 'hands.obj', size: 0, objects: hands.leftFingers.length + 2 },
+    ],
     dispose(): void {
       hands.dispose();
       model.dispose();

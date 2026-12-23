@@ -2,9 +2,9 @@ import { Box3, Group, Matrix4, Quaternion, Vector3 } from 'three';
 import type { Object3D, PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
-import { createDefaultModel } from './default/defaultModel';
 import { loadObjFiles } from './modelLoader';
 import type { ImportedModel } from './modelLoader';
+import { createAkHandsModel } from './models/akHands';
 
 interface JointPose {
   p: [number, number, number];
@@ -123,11 +123,8 @@ export class Editor {
     this.resetCamera();
     this.renderTimeline();
     this.showEmptyUi();
-  }
-
-  loadDefaultModel(): void {
-    this.installModel(createDefaultModel());
-    this.setStatus('Modelo padrão carregado: AK + mão (mão gerada).', true);
+    this.installModel(createAkHandsModel());
+    this.setStatus('Modelos carregados: AK47.obj, hands.obj', true);
   }
 
   dispose(): void {
@@ -179,7 +176,6 @@ export class Editor {
 
     const loadButton = document.querySelector<HTMLButtonElement>('#loadObj');
     on(loadButton, 'click', () => this.fileInput.click());
-    on(document.querySelector('#loadDefault'), 'click', () => this.loadDefaultModel());
     on(this.fileInput, 'change', () => void this.handleFiles());
     on(document.querySelector('#clearModels'), 'click', () => this.clearModel());
     on(document.querySelector('#fkMove'), 'click', () => this.transform.setMode('translate'));
