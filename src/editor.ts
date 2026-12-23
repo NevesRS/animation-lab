@@ -4,7 +4,6 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { loadObjFiles } from './modelLoader';
 import type { ImportedModel } from './modelLoader';
-import { createAkHandsModel } from './models/akHands';
 
 interface JointPose {
   p: [number, number, number];
@@ -123,8 +122,15 @@ export class Editor {
     this.resetCamera();
     this.renderTimeline();
     this.showEmptyUi();
-    this.installModel(createAkHandsModel());
-    this.setStatus('Modelos carregados: AK47.obj, hands.obj', true);
+    const localModels = import.meta.glob<{ createModel?: () => ImportedModel }>(
+      './models/entry.ts',
+      { eager: true },
+    );
+    const factory = Object.values(localModels)[0]?.createModel;
+    if (factory) {
+      this.installModel(factory());
+      this.setStatus('Modelos locais carregados.', true);
+    }
   }
 
   dispose(): void {

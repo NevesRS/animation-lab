@@ -30,11 +30,11 @@ ships with the game build.
 
 ## Input
 
-- Project models live in `src/models/` (`AK47.obj`, `hands.obj` and their editor
-  definitions) and load automatically when the editor starts
-- Up to 4 additional `.obj` files can be loaded in the browser (no server upload)
+- The editor starts empty; load up to 4 `.obj` files in the browser (no server upload)
 - Multiple named objects inside one OBJ are supported
 - Limits: 5 MB per file, 12 MB total, 150k triangles total
+- Local development only: an ignored `src/models/entry.ts` exporting
+  `createModel(): ImportedModel` can auto-load project models on startup
 
 ## Output
 
